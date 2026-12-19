@@ -8,6 +8,10 @@
     {
       "pattern": "totoshield.com",
       "custom_domain": true
+    },
+    {
+      "pattern": "www.totoshield.com",
+      "custom_domain": true
     }
   ]
 }
