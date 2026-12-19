@@ -3,5 +3,11 @@
   "compatibility_date": "2025-06-01",
   "assets": {
     "directory": "."
-  }
+  },
+  "routes": [
+    {
+      "pattern": "totoshield.com",
+      "custom_domain": true
+    }
+  ]
 }
