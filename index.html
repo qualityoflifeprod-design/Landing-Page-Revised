@@ -873,6 +873,85 @@
       </div>
     </section>
 
+    <section class="clinical-card" id="investors">
+      <div class="section-header">
+        <span class="pill-badge teal">Investors &amp; Clinical Partners</span>
+        <h2 class="section-title">See What&rsquo;s Behind the Shield</h2>
+        <p class="section-subtitle">The simulator above shows the problem. The detailed materials &mdash; product roadmap, pilot plans, market and business model &mdash; are shared under a mutual non-disclosure agreement. Tell us who you are, agree to keep what we share between us, and we&rsquo;ll send the investor packet.</p>
+      </div>
+      <form id="nda-form" style="max-width:620px;margin:0 auto;text-align:left;">
+        <label style="display:block;font-weight:700;font-size:0.9rem;margin:14px 0 6px;">Full name</label>
+        <input required name="name" type="text" autocomplete="name" style="width:100%;padding:12px 14px;border:1px solid #cde3e8;border-radius:12px;font-size:1rem;box-sizing:border-box;">
+        <label style="display:block;font-weight:700;font-size:0.9rem;margin:14px 0 6px;">Organization</label>
+        <input required name="organization" type="text" autocomplete="organization" style="width:100%;padding:12px 14px;border:1px solid #cde3e8;border-radius:12px;font-size:1rem;box-sizing:border-box;">
+        <label style="display:block;font-weight:700;font-size:0.9rem;margin:14px 0 6px;">Your role</label>
+        <select required name="role" style="width:100%;padding:12px 14px;border:1px solid #cde3e8;border-radius:12px;font-size:1rem;box-sizing:border-box;background:#ffffff;">
+          <option value="">Select one&hellip;</option>
+          <option>Investor</option>
+          <option>Hospital / clinic leadership</option>
+          <option>Clinical staff</option>
+          <option>IT / privacy / compliance</option>
+          <option>Partner / vendor</option>
+          <option>Other</option>
+        </select>
+        <label style="display:block;font-weight:700;font-size:0.9rem;margin:14px 0 6px;">Email</label>
+        <input required name="email" type="email" autocomplete="email" style="width:100%;padding:12px 14px;border:1px solid #cde3e8;border-radius:12px;font-size:1rem;box-sizing:border-box;">
+        <label style="display:block;font-weight:700;font-size:0.9rem;margin:14px 0 6px;">What would you like to discuss? <span style="font-weight:400;color:#758994;">(optional)</span></label>
+        <textarea name="message" rows="3" style="width:100%;padding:12px 14px;border:1px solid #cde3e8;border-radius:12px;font-size:1rem;box-sizing:border-box;"></textarea>
+        <div style="background:#f5f9fa;border:1px solid #cde3e8;border-radius:12px;padding:16px 18px;margin-top:20px;">
+          <p style="font-size:0.95rem;margin:0 0 8px;"><strong>Mutual confidentiality, in plain English:</strong> what we share with you about ToTo Shield, and what you share with us, stays between us and is used only to evaluate a possible investment or partnership.</p>
+          <details>
+            <summary style="cursor:pointer;font-weight:700;color:#0f4c5c;font-size:0.92rem;">Read the full agreement</summary>
+            <div style="font-size:0.88rem;color:#4e616b;margin-top:10px;line-height:1.55;">
+              <p><strong>Mutual Non-Disclosure Agreement</strong> between Quality of Life Product Solutions (&ldquo;Company&rdquo;) and the individual submitting this form, on behalf of themselves and their organization (&ldquo;Recipient&rdquo;).</p>
+              <p>1. <strong>Confidential Information</strong> means non-public information either party discloses to the other in connection with evaluating a possible investment, partnership, or business relationship regarding ToTo Shield, including product, technical, financial, and business information, whether disclosed orally, visually, or in writing.</p>
+              <p>2. <strong>Obligations.</strong> Each party agrees to hold the other&rsquo;s Confidential Information in confidence, to use it only for the evaluation purpose above, and not to disclose it to anyone other than its representatives who need to know it for that purpose and who are bound by confidentiality obligations at least as protective as these.</p>
+              <p>3. <strong>Exclusions.</strong> Confidential Information does not include information that is or becomes publicly available through no fault of the receiving party, was already known to the receiving party without a duty of confidence, is received from a third party without such a duty, or is independently developed without use of the other party&rsquo;s Confidential Information.</p>
+              <p>4. <strong>No license or obligation.</strong> Nothing here grants any license or ownership right, or obligates either party to proceed with any transaction or relationship.</p>
+              <p>5. <strong>Term.</strong> These obligations apply to disclosures made within two (2) years of the submission date and survive for three (3) years from each disclosure.</p>
+              <p>6. <strong>Agreement record.</strong> Submitting this form with the agreement box checked records the Recipient&rsquo;s name, organization, email, the date and time, and the version of this agreement accepted, and constitutes the Recipient&rsquo;s electronic signature.</p>
+            </div>
+          </details>
+          <label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:0.95rem;cursor:pointer;">
+            <input required type="checkbox" name="nda_agreed" value="yes" style="margin-top:3px;width:18px;height:18px;flex-shrink:0;">
+            <span>I agree to the mutual non-disclosure agreement above.</span>
+          </label>
+        </div>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <button type="submit" id="nda-submit" style="display:block;width:100%;margin-top:20px;padding:15px 28px;background:#0f4c5c;color:#ffffff;font-weight:700;font-size:1.02rem;border:none;border-radius:999px;cursor:pointer;box-shadow:0 6px 18px rgba(15,76,92,0.25);">Agree &amp; Request Investor Packet</button>
+        <p id="nda-status" style="text-align:center;font-size:0.95rem;margin-top:14px;"></p>
+      </form>
+      <script>
+      document.getElementById('nda-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var form = e.target;
+        var status = document.getElementById('nda-status');
+        var btn = document.getElementById('nda-submit');
+        btn.disabled = true;
+        btn.textContent = 'Sending\u2026';
+        var data = Object.fromEntries(new FormData(form).entries());
+        data._subject = 'ToTo Shield Investor NDA Request';
+        data.nda_version = 'mutual-nda-v1-2026-12-20';
+        data.agreed_at = new Date().toISOString();
+        fetch('https://formsubmit.co/ajax/totoshield321@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        }).then(function (r) { return r.json(); }).then(function () {
+          form.reset();
+          btn.textContent = 'Request Sent';
+          status.textContent = 'Thank you. Your agreement is recorded and your request is on its way \u2014 we will be in touch shortly.';
+          status.style.color = '#18794e';
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'Agree & Request Investor Packet';
+          status.textContent = 'Something went wrong sending the form. Please email totoshield321@gmail.com directly.';
+          status.style.color = '#c92a2a';
+        });
+      });
+      </script>
+    </section>
+
     <footer class="investor-footer">
       <div class="qol-brand-row">
         <div class="qol-logo-badge">
